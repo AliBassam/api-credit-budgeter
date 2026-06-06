@@ -1,0 +1,35 @@
+# api-credit-budgeter example config.
+# Copy to ~/.config/api-credit-budgeter/config.toml (Linux/macOS)
+# or %APPDATA%\api-credit-budgeter\config.toml (Windows).
+
+# Where snapshots are stored. Default is alongside the config file.
+# db_path = "~/.config/api-credit-budgeter/budgeter.db"
+
+poll_interval_seconds = 3600           # used by `budgeter watch`
+alert_cooldown_hours = 12              # min hours between same-kind alerts per provider
+telegram_bot_token_env = "TELEGRAM_BOT_TOKEN"
+telegram_chat_id_env = "TELEGRAM_CHAT_ID"
+
+[[providers]]
+name = "elevenlabs"
+api_key_env = "ELEVENLABS_API_KEY"
+alert_threshold_pct = 80.0
+# monthly_cap is read from the API for elevenlabs; you can override here.
+
+[[providers]]
+name = "anthropic"
+api_key_env = "ANTHROPIC_ADMIN_KEY"
+alert_threshold_pct = 80.0
+options = { mode = "admin", monthly_cap_tokens = 20_000_000 }
+
+# Manual fallback example — no API key, you set the cap by hand:
+# [[providers]]
+# name = "anthropic"
+# alert_threshold_pct = 80.0
+# options = { mode = "manual", manual_used = 4_500_000, manual_limit = 20_000_000, units = "tokens" }
+
+[[providers]]
+name = "openai"
+api_key_env = "OPENAI_ADMIN_KEY"
+alert_threshold_pct = 80.0
+options = { mode = "admin", monthly_cap_tokens = 50_000_000 }
